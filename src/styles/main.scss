@@ -1,0 +1,265 @@
+$bg-soft: #f6efe6;
+$surface: rgba(255, 252, 247, 0.88);
+$surface-strong: #fffaf2;
+$line: #dbcbb7;
+$text-main: #2f261d;
+$text-soft: #6f6358;
+$accent: #b66a38;
+$accent-strong: #7d4320;
+$success: #d9ead3;
+$shadow: 0 18px 50px rgba(84, 48, 24, 0.12);
+$radius-xl: 28px;
+$radius-lg: 20px;
+$radius-md: 14px;
+
+@mixin hover-lift {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px rgba(84, 48, 24, 0.08);
+    border-color: rgba(182, 106, 56, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: $text-main;
+  background:
+    radial-gradient(circle at top left, rgba(255, 232, 201, 0.9), transparent 28%),
+    linear-gradient(160deg, #f8f1e8 0%, #f3e8da 45%, #efe4d4 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.auth-layout,
+.explorer-layout {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-card,
+.workspace-card {
+  width: min(100%, 1120px);
+  background: $surface;
+  border: 1px solid rgba(219, 203, 183, 0.8);
+  border-radius: $radius-xl;
+  box-shadow: $shadow;
+  backdrop-filter: blur(12px);
+}
+
+.auth-card {
+  max-width: 520px;
+  padding: 40px;
+}
+
+.workspace-card {
+  padding: 32px;
+
+  &--wide {
+    width: min(100%, 1200px);
+  }
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: $accent-strong;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.auth-form,
+.node-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+
+  input,
+  select {
+    width: 100%;
+    border: 1px solid $line;
+    background: $surface-strong;
+    border-radius: $radius-md;
+    padding: 13px 16px;
+    color: $text-main;
+  }
+
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, $accent 0%, $accent-strong 100%);
+    color: #fff;
+    font-weight: 700;
+    @include hover-lift;
+  }
+}
+
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.ghost-button {
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid $line;
+  background: rgba(255, 250, 242, 0.85);
+  color: $text-main;
+  @include hover-lift;
+}
+
+.user-pill,
+.selection-box,
+.error-box {
+  border-radius: 999px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.user-pill,
+.selection-box {
+  background: #f5ebdd;
+  border: 1px solid #ead8c0;
+}
+
+.error-box {
+  background: #fde4df;
+  border: 1px solid #efb7aa;
+  color: #842f1e;
+}
+
+.explorer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+}
+
+.workspace-panel {
+  background: rgba(255, 250, 243, 0.92);
+  border: 1px solid rgba(219, 203, 183, 0.8);
+  border-radius: $radius-lg;
+  padding: 22px;
+}
+
+.panel-copy {
+  color: $text-soft;
+}
+
+.tree-shell {
+  padding: 16px;
+  border-radius: $radius-lg;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 246, 236, 0.9));
+  border: 1px solid rgba(219, 203, 183, 0.7);
+}
+
+.file-node {
+  & + & {
+    margin-top: 10px;
+  }
+
+  &__item {
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: $radius-md;
+    background: transparent;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: inherit;
+    @include hover-lift;
+
+    &.is-selected {
+      background: #f8eddf;
+      border-color: rgba(182, 106, 56, 0.4);
+    }
+  }
+
+  &__icon {
+    font-size: 1.2rem;
+  }
+
+  &__content {
+    display: grid;
+    gap: 2px;
+    flex: 1;
+
+    small {
+      color: $text-soft;
+    }
+  }
+
+  &__toggle {
+    color: $accent-strong;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  &__children {
+    margin-left: 24px;
+    padding-left: 18px;
+    margin-top: 8px;
+    border-left: 2px dashed rgba(182, 106, 56, 0.25);
+
+    .file-node {
+      margin-top: 8px;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace-header,
+  .explorer-grid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .workspace-header {
+    justify-content: stretch;
+  }
+
+  .auth-card,
+  .workspace-card {
+    padding: 24px;
+  }
+}
